@@ -37,7 +37,7 @@ This could look like this.
 
 Your widget should now look like this.
 
-![picture](garbage-widget.jpg)
+![picture](https://raw.githubusercontent.com/Julian702/openHAB-widgets/main/garbage-widget/garbage-widget.jpg)
 
 &nbsp;
 
