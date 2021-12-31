@@ -1,5 +1,3 @@
-# How to use this widget
-
 ## Adding the required items
 
 &nbsp;
