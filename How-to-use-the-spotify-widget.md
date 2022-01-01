@@ -67,7 +67,7 @@ config:
 
 Your widget should now look like this.
 
-![Spotify-Widget](https://github.com/Julian702/openHAB-widgets/blob/main/spotify-widget/spotify-widget.yaml)
+![Spotify-Widget](https://raw.githubusercontent.com/Julian702/openHAB-widgets/main/spotify-widget/spotify-widget.jpg)
 
 ## Acknowledgement
 This is a modified version of the [Spotify Widget](https://github.com/Kolkman/OpenHab-Various/tree/main/OH3%20Widgets/Spotify%20Widget) by [Olaf Kolkman](https://github.com/Kolkman).
