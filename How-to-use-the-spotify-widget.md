@@ -1,12 +1,11 @@
 ## Create the thing and needed items
- * Install the OpenHab Spotify Binding
- * For each user configure a Spotify Player Bridge as a Thing
- * Add Items via UI: 
-    * In your Model page choose 'Create Equipment from Thing' (for each user you have a thing, so you may need to do this more than once)
-        * Select all defaults. Additonally thick 'Show Advanced' and include 'Track Progress (ms)' and 'Track Duration (ms)' 
- * Add items via code: 
+Install the OpenHab Spotify Binding and for each user configure a Spotify Player Bridge as a Thing. You can add the needed Items via ui or by using code. 
 
-```yaml
+To add them via UI in your Model page choose 'Create Equipment from Thing' (for each user you have a thing, so you may need to do this more than once) and select all defaults. Additonally thick 'Show Advanced' and include 'Track Progress (ms)' and 'Track Duration (ms)' 
+
+To add them by using code create a new .items file and insert the following items if you haven't done it already. 
+
+```
     String	spotifyTrackPlay            "Track Play"        {channel="spotify:player:<SpotifyPlayerBridge>:trackPlay"}
     
     String	spotifyActiveDeviceName     "Device name"       {channel="spotify:player:<SpotifyPlayerBridge>:deviceName"}
@@ -31,18 +30,36 @@
 
 &nbsp;
 
-## Install the widget
- * Go to the 'Developers Tools'
- * Select 'Widgets' press the '+' icon.
- * Delete all text in the edit window
- * Paste all the code from [Spotify-Widget.yaml](https://github.com/Kolkman/OpenHab-Various/blob/main/OH3%20Widgets/Spotify%20Widget/Spotify-Widget.yaml) into the edit window
- * Safe the lot: Ctrl+s
+## Create the widget
+Go to the 'Developers Tools', select 'Widgets' and create a new one by pressing the '+' icon. Replace the already defined code with the [spotify-widget.yaml](https://github.com/Kolkman/OpenHab-Various/blob/main/OH3%20Widgets/Spotify%20Widget/Spotify-Widget.yaml) and dont forget to save.
+
  
 &nbsp;
 
 ## Use the widget
- * In your pages editor you can select the widget from your personal widgets
- * In its properties you have to select the Spotify items you created above.
+In your pages editor you can select the widget from your personal widgets. In its properties you have to select the Spotify items you created above. 
+
+If you have not changed the item names, you can copy the following config.
+
+```yaml
+component: widget:spotify_widget_0.01
+config:
+  trackPlayer: spotifyTrackPlayer
+  activeDeviceName: spotifyActiveDeviceName
+  activeDeviceVolume: spotifyActiveDeviceVolume
+  activeDeviceShuffle: spotifyActiveDeviceShuffle
+  repeatMode: spotifyTrackRepeat
+  artistName: spotifyArtistName
+  trackName: spotifyTrackName
+  trackProgress: spotifyTrackProgress
+  trackDuration: spotifyTrackDuration
+  trackProgressMs: spotifyTrackProgressMs
+  trackDurationMs: spotifyTrackDurationMs
+  albumName: spotifyAlbumName
+  albumImage: spotifyAlbumImage
+  activeDevices: spotifyActiveDevices
+  playlists: spotifyPlaylists
+```
 
 &nbsp;
 
@@ -50,7 +67,7 @@
 
 Your widget should now look like this.
 
-![Spotify-Widget](https://raw.githubusercontent.com/Julian702/openHAB-widgets/main/spotify-widget/spotify-widget.jpg)
+![Spotify-Widget](https://github.com/Julian702/openHAB-widgets/blob/main/spotify-widget/spotify-widget.yaml)
 
 ## Acknowledgement
-This is a modified version of the [Spotify Widget](https://github.com/Kolkman/OpenHab-Various/tree/main/OH3%20Widgets/Spotify%20Widget) widget by Olaf Kolkman.
+This is a modified version of the [Spotify Widget](https://github.com/Kolkman/OpenHab-Various/tree/main/OH3%20Widgets/Spotify%20Widget) by [Olaf Kolkman](https://github.com/Kolkman).
